@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Motnic - User Bookings & Tracking",
+    "_postman_id": "d3f6e8a2-0000-4000-8000-000000000000",
+    "description": "Collection for user booking history and live-tracking endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Booking History",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/{{apiVersion}}/bookings/history?limit=10&page=1",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "{{apiVersion}}", "bookings", "history" ],
+          "query": [
+            { "key": "limit", "value": "10" },
+            { "key": "page", "value": "1" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Booking Tracking",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/{{apiVersion}}/bookings/:id/tracking",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "{{apiVersion}}", "bookings", ":id", "tracking" ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "apiVersion", "value": "v1" },
+    { "key": "token", "value": "" }
+  ]
+}
